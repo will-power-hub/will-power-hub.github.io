@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>William Harkin, Robotics</title>
+<meta name="claude:search" content="Portfolio of William Harkin, a Northwestern mechanical engineering student with a robotics concentration and a master's in robotics and control. Features an interactive robot arm, Modern Robotics coursework, a 3D printed bicycle caliper brake design with FEA, Pico based mechatronics and PID motor control, industrial automation, a 60 kW gear reducer, multibody dynamics, and personal pursuits. Dark engineering style with rust accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7f9fc;--ink2:#eef2f7;--card:#fff;--line:#cbd3de;--blue:#1747b8;--yel:#f2b705;--ash:#6b7889;--ash2:#4d5b6d;--bone:#2a3544;--white:#0c1b33;--arm:#8592a3;
+--t:'Bebas Neue',Impact,sans-serif;--b:'Crimson Pro',Georgia,serif;--m:'JetBrains Mono',ui-monospace,monospace;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#0a1424;--ink2:#0f1d33;--card:#12233b;--line:#2a3b55;--blue:#5b8cff;--yel:#f5c518;--ash:#8392a8;--ash2:#a9b6c8;--bone:#d4dbe6;--white:#f4f7fb;--arm:#b8c2d0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#0a1424;--ink2:#0f1d33;--card:#12233b;--line:#2a3b55;--blue:#5b8cff;--yel:#f5c518;--ash:#8392a8;--ash2:#a9b6c8;--bone:#d4dbe6;--white:#f4f7fb;--arm:#b8c2d0;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--bone);font-family:var(--b);font-size:18px;line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+a{color:inherit}img,video{display:block;max-width:100%}
+.mono{font-family:var(--m);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.rust{color:var(--blue)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:var(--ink);border-bottom:1px solid var(--line)}
+nav .logo{font-family:var(--t);font-size:22px;letter-spacing:.14em;color:var(--white);text-decoration:none}
+nav div{display:flex;gap:22px}
+nav a.l{color:var(--ash2);text-decoration:none;transition:color .15s}nav a.l:hover{color:var(--blue)}
+section{padding:88px 6vw;border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto}
+h2{font-family:var(--t);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:.92;letter-spacing:2px;color:var(--white);margin:0 0 40px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:calc(100vh - 60px);padding-top:56px}
+h1{font-family:var(--t);font-weight:400;font-size:clamp(64px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--white);margin:18px 0 26px}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:21px;font-weight:300;font-style:italic;color:var(--ash2);max-width:500px;margin-bottom:28px}
+.status{display:flex;flex-direction:column;gap:9px;color:var(--ash2)}
+.status span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yel);margin-right:12px;box-shadow:0 0 0 2px var(--blue)}
+.arm{width:100%;height:auto;border:1px solid var(--line);background:var(--ink2);border-radius:3px}
+.arm text{font-family:var(--m);font-size:9px;letter-spacing:2px;fill:var(--ash)}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;border-radius:2px;text-decoration:none;border:1px solid var(--line);color:var(--bone);transition:all .18s;background:none;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{border-color:var(--blue)}
+.focus{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:start}
+.portrait{border-radius:3px;border:1px solid var(--line);width:100%}
+.int{padding:22px 0;border-bottom:1px solid var(--line)}.int:first-child{padding-top:0}.int:last-child{border:0}
+.int h3,.card h3{font-family:var(--t);font-weight:400;letter-spacing:.8px;line-height:1;color:var(--white)}
+.int h3{font-size:30px;margin-bottom:6px}
+.int p{font-weight:300;color:var(--bone)}.int p+p{margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:30px;border-radius:2px;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:var(--blue)}.card.big{grid-column:1/-1}
+.card .top{display:flex;justify-content:space-between;gap:12px;color:var(--ash);margin-bottom:14px}
+.badge{color:var(--blue)}
+.card h3{font-size:36px;margin-bottom:12px}
+.card h4{font-family:var(--t);font-weight:400;font-size:24px;letter-spacing:.8px;color:var(--white);margin:30px 0 8px}
+.card p{font-size:17px;color:var(--bone);font-weight:300;line-height:1.65}.card p+p{margin-top:10px}
+.card ul{margin:12px 0 4px 18px;font-size:16px;font-weight:300}.card li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:20px}
+.tags span{font-family:var(--m);font-size:10px;letter-spacing:.08em;color:var(--ash2);border:1px solid var(--line);padding:3px 9px}
+.tags span.h{color:var(--blue);border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+figure{margin:0}figcaption{font-family:var(--m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin-top:8px;line-height:1.5}
+.card img,.card video{width:100%;border:1px solid var(--line);border-radius:2px;background:#fff}
+.card video{background:#000}
+pre{margin-top:16px;background:var(--ink2);border:1px solid var(--line);padding:16px 18px;font-family:var(--m);font-size:12.5px;line-height:1.7;color:var(--bone);overflow-x:auto;border-radius:2px}
+pre i{color:var(--ash);font-style:normal}pre b{color:var(--blue);font-weight:400}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:2px}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.about p+p{margin-top:16px}.about strong{color:var(--white);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .mono{color:var(--ash);font-size:10px;flex-shrink:0}.row i{text-align:right;color:var(--bone);font-size:16px}
+.pur{columns:4 180px;column-gap:12px}
+.pur img{width:100%;margin-bottom:12px;border:1px solid var(--line);border-radius:2px;filter:grayscale(55%) brightness(.85);transition:filter .3s}
+.pur img:hover{filter:none}
+.contact{display:grid;grid-template-columns:.6fr 1.4fr;gap:56px;align-items:center}
+.contact img{width:100%;border-radius:3px;border:1px solid var(--line)}
+.addr{font-family:var(--m);font-size:15px;letter-spacing:.04em;color:var(--white);margin:6px 0 4px;word-break:break-all}
+footer{padding:36px 6vw 48px;color:var(--ash)}
+@media(max-width:860px){.hero,.about,.grid,.focus,.contact,.two{grid-template-columns:1fr}.vids{grid-template-columns:1fr 1fr}section{padding:60px 6vw}nav div{gap:14px}.hero{min-height:0}.focus .portrait{max-width:320px}.photos{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.two figure img,.two figure video{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--ink2)}
+.vids figure img,.vids figure video{width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--ink2)}
+.fea-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
+.fea-gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.bike-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.center-caption{text-align:center;margin-top:6px}
+.fea-motion{width:min(100%,760px);margin:18px auto 0}.fea-motion img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--ink2)}
+.pair figure img,.pair figure video,.quad img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--ink2)}
+.clips figure video{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.bridge{font-size:15px!important;margin-top:18px!important;color:var(--ash2)!important}.bridge a{color:var(--blue)}
+@media(max-width:860px){.fea-gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fea-gallery{grid-template-columns:1fr}}
+h2::after{content:"";display:block;width:64px;height:5px;background:var(--yel);margin-top:16px}
+.card{box-shadow:0 1px 2px #0c1b3314,0 8px 24px #0c1b330a}.btn:hover{border-color:var(--yel)}.btn.p:hover{background:var(--yel);border-color:var(--yel);color:#0c1b33}
+nav{border-bottom:3px solid var(--yel)}.hero{background:linear-gradient(180deg,transparent,var(--ink2))}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.spec{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec span{font-family:var(--m);font-size:11px;letter-spacing:.08em;color:var(--ash2)}.spec b{color:var(--blue);font-weight:400}
+@media(max-width:860px){.pair{grid-template-columns:1fr}}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.quad img{height:auto}.zm{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#000000e6;display:none;align-items:center;justify-content:center;padding:20px;z-index:80;cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;width:auto;background:#fff;border:0}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+.thumb{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.prin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.prin div{border:1px solid var(--line);border-top:3px solid var(--yel);padding:12px 14px 14px;border-radius:2px;background:var(--ink2)}
+.prin b{display:block;font-family:var(--t);font-weight:400;font-size:20px;letter-spacing:.8px;color:var(--white);line-height:1.1}
+.prin span{display:block;margin-top:5px;font-size:14.5px;line-height:1.4;color:var(--ash2)}
+@media(max-width:860px){.prin{grid-template-columns:1fr 1fr}}@media(max-width:520px){.prin{grid-template-columns:1fr}}
+.focus{grid-template-columns:.5fr 1.5fr}.portrait{position:sticky;top:90px}
+.int video{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:2px;background:#000;pointer-events:none}
+.int figure{margin:0}.cap{font-family:var(--b)!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ash2)!important;margin-top:6px}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}.stack{display:grid;gap:12px}
+@media(max-width:860px){.focus{grid-template-columns:1fr}.portrait{position:static}.split,.clips{grid-template-columns:1fr}}
+.show{margin-top:12px}.show .frame{aspect-ratio:16/9;background:#0b5394;border:1px solid var(--line);cursor:pointer}.show img{width:100%;height:100%;object-fit:contain}.show img[hidden]{display:none}.show .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+</style>
+</head>
+<body>
+<!-- Edit only the text between tags. Photos and videos live in the assets folder. -->
+<nav>
+  <a class="logo" href="#top">W·J·A·H</a>
+  <div><a class="l mono" href="#work">Work</a><a class="l mono" href="#about">About</a><a class="l mono" href="#contact">Contact</a></div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="top" class="hero">
+  <div>
+    <div class="mono rust">Robotics · Northwestern University</div>
+    <h1>WILLIAM<br><em>HARKIN</em></h1>
+    <p class="lede">I study the perception, adaptation, and coordination of machines, robots & artificial life. I strive to understand the root mechanics of systems.</p>
+    <div class="status mono">
+      <span>B.S. Mechanical Engineering, concentration in Robotics</span>
+      <span>M.S. Mechanical Engineering, Robotics and Control</span>
+      <span>Exchange at TU Munich, seeking robotics work with DLR</span>
+    </div>
+    <div class="cta"><a class="btn p" href="#work">Selected Works</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <div>
+    <svg class="arm" id="arm" viewBox="0 0 400 320" role="img" aria-label="A two link robot arm that follows your cursor using inverse kinematics">
+      <g stroke="var(--line)" stroke-width="1"><path d="M0 80H400M0 160H400M0 240H400M80 0V320M160 0V320M240 0V320M320 0V320"/></g>
+      <rect x="170" y="285" width="60" height="14" fill="var(--ash)"/>
+      <line id="l1" stroke="var(--arm)" stroke-width="12" stroke-linecap="round"/>
+      <line id="l2" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="200" cy="285" r="9" fill="var(--ink)" stroke="var(--arm)" stroke-width="3"/>
+      <circle id="j1" r="8" fill="var(--ink)" stroke="var(--arm)" stroke-width="3"/>
+      <g id="ee" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-7 -9L-7 0M7 -9L7 0M-7 0H7"/></g>
+      <text x="14" y="26">TWO LINK INVERSE KINEMATICS · MOVE YOUR CURSOR</text>
+      <text id="rd" x="14" y="306"></text>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== RESEARCH INTERESTS ===== -->
+<section id="focus"><div class="wrap focus">
+  <img class="portrait" src="assets/portrait.jpg" alt="William Harkin in a suit">
+  <div>
+    <h2>RESEARCH<br>INTERESTS</h2>
+    <div class="int split">
+      <div>
+        <h3>EVOLUTIONARY AND COGNITIVE ROBOTICS</h3>
+        <p>Robotic behavior that is grown through selection and learning (as opposed to fine tuned). 
+          During the study of Artificial Life, I worked with an algorithm that evolves the “brains” of randomly built robots; each robot consists of a random assortment of springs, joint masses, and passive tissue (that does nothing). 
+          The algorithm employs parallel hill climbing, where a population of brains is produced, each of which improves step by step on its own, giving the search many chances to find a good solution. 
+          Each generation, every parent brain produces a mutated child, a fitness function scores how well each brain moves the robot across the ground, and the child replaces its parent only if it scores higher. 
+          I then modified the fitness function to reward spinning over forward progress, to push the bodies toward rolling. 
+          The Emergent Reef (<a href="#reef">a project below in Selected Works</a>) uses the same principle and expands on it more thoroughly with neural networks and a genetic algorithm.
+        </p>
+      </div>
+      <figure><video class="loop" src="assets/robot-hill-climbing.mp4" autoplay muted loop playsinline preload="auto" aria-label="A robot of springs and masses moving across the ground"></video><figcaption class="cap">Random robots using evolved brains from parallel hill climbing, with fitness rewarding spin</figcaption></figure>
+    </div>
+    <div class="int split">
+      <div>
+        <h3>AUTONOMOUS ROBOTICS</h3>
+        <p>Machines or robots that estimate, plan, and act on their own. 
+          My understanding of robot motion planning (kinematics, dynamics, and control) is heavily based in the fundamentals of the Modern Robotics framework, which is built on Lie groups and Lie algebras.
+          Though avoiding delegating all intelligence to one controller can be the strength of embodied intelligence; 
+          work in this embodied autonomy can be seen through the simple coral L-system, where rules written into its growth decide how the structure takes shape.
+        </p>
+      </div>
+      <figure><video class="loop" src="assets/coral-lsystem.mp4" autoplay muted loop playsinline preload="auto" aria-label="3D coral growing from an L-system"></video><figcaption class="cap">An L-system that grows a 3D coral from a few rewriting rules (the first component of Emergent Reef)</figcaption></figure>
+    </div>
+    <div class="int split">
+      <div>
+        <h3>SWARM ROBOTICS</h3>
+        <p>Swarm robotics draws on behavior seen in nature, where many simple agents produce complex coordinated group behavior without a leader or hivemind. 
+          In my boids project (the second major step in the creation of Emergent Reef) each fish senses its neighbors and the seafloor, of which the fish cannot clip through either. 
+          No fish leads the school and no path is scripted. [The coral is not an obstacle, since the fish later use it for their survival to hide from predators.] </p>
+        <p>I explored similar swarm robotics concepts with cellular automata. 
+          In Conway’s Game of Life, every cell on a grid is either alive or dead, and rules about its neighbors decide which cells come to life and which stay dead. 
+          My project recreates Lenia, which is a continuous version of Conway's Game, where cells can be anywhere between alive and dead, which lets larger cells move and repel from one another.</p>
+      </div>
+      <div class="stack">
+        <figure><video class="loop" src="assets/boids.mp4" autoplay muted loop playsinline preload="auto" aria-label="Boids swimming among 3D corals"></video><figcaption class="cap">Boids circling L-system corals</figcaption></figure>
+        <figure><video class="loop" src="assets/lenia.mp4" autoplay muted loop playsinline preload="auto" aria-label="Lenia, glowing cells that move and push apart"></video><figcaption class="cap">Lenia, a continuous version of Conway’s Game of Life</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== SELECTED WORKS (each project is an article.card) ===== -->
+<section id="work"><div class="wrap">
+  <h2>SELECTED WORKS</h2>
+  <div class="grid">
+
+    <article id="me449" class="card big">
+      <div class="top mono"><span>Modern Robotics, ME449 · Northwestern</span><span class="badge">Fall 2026</span></div>
+      <h3>ROBOT MOTION: FROM CONFIGURATION TO CONTROL</h3>
+      <p>Coursework built on Kevin Lynch’s Modern Robotics: screw theory, forward and inverse kinematics, and rigid body dynamics, implemented in Python with the Modern Robotics library and visualized in CoppeliaSim.</p>
+      <p>The work followed the course progression: robot degrees of freedom, configuration space/work space/task space & topology, rigid body motions, forward kinematics, velocity kinematics and statics, inverse kinematics, open-chain dynamics and inverse dynamics, trajectory generation, robot control, and mobile wheeled robots. The examples below show selected analyses and simulations from that sequence.</p>
+      <figure style="width:min(100%,720px);margin:16px auto 24px"><a href="https://coursera.org/verify/8NV5TM0DELFY" target="_blank" rel="noopener"><img src="assets/coursera-modern-robotics-certificate.png" alt="Coursera certificate for Modern Robotics (Northwestern Fall 2020), completed by William John Arbuckle Harkin on December 2, 2026, with a grade of 100%" style="width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain"></a><figcaption><a href="https://coursera.org/verify/8NV5TM0DELFY" target="_blank" rel="noopener" style="color:var(--blue)">View the verified Coursera certificate ↗</a></figcaption></figure>
+
+      <h4>DEGREES OF FREEDOM AND CONFIGURATION</h4>
+      <p>Joint coordinates define a robot’s configuration and constraints reduce its available degrees of freedom. The sketch below shows an analysis of an arbitrary arm's degrees-of-freedom.</p>
+      <figure style="width:min(100%,560px);margin:16px auto 24px"><img src="assets/me449-dof-arm-analysis.jpg" alt="Handwritten degree-of-freedom analysis of an articulated arm" loading="lazy"><figcaption>Counting independent motion and constraints in an articulated arm</figcaption></figure>
+
+      <h4>FRAME KINEMATICS</h4>
+      <p>I recovered joint rotations from given frame orientations and cross-checked forward kinematics using both space and body screw-axis formulations. I also worked through wheel-speed mapping for a four-wheel omnidirectional base and compared joint-space interpolation with task-space screw motion, analyzing their tradeoffs in endpoint reliability, end-effector path predictability, and Jacobian singularities.</p>
+
+      <h4>INVERSE KINEMATICS BY NEWTON RAPHSON ITERATION</h4>
+      <p>I implemented a body-frame Newton–Raphson solver that logs each joint vector, end-effector pose, error twist, and angular and linear error. From a nearby initial guess, it reached the target in two iterations; from a distant guess, it was still off target after 20. The comparison shows how strongly convergence depends on the starting pose. Below are the end-effector paths and my derivation of the constant body twist.</p>
+      <div class="two">
+        <figure><img src="assets/ik-iterates.jpg" alt="End effector position at each iterate for a long and a short run"><figcaption>End effector position at each iterate</figcaption></figure>
+        <figure><img src="assets/derivation.jpg" alt="Handwritten derivation of the body twist"><figcaption>Deriving the constant body twist</figcaption></figure>
+      </div>
+
+      <h4>OPEN-CHAIN INVERSE DYNAMICS AND CONTROL</h4>
+      <p>I derived spatial inertia and two-link Euler–Lagrange dynamics, traced the Newton–Euler inverse dynamics recursion for an open chain arm, and analyzed time-optimal path scaling against velocity and acceleration limits. I also derived P, PD, and PID error dynamics for a mass–spring–damper system, including the conditions that let integral action remove steady-state position error. <a href="assets/me449-assignment-5.pdf" target="_blank" rel="noopener" style="color:var(--blue)">View my Assignment 5 analysis ↗</a></p>
+
+      <h4>DYNAMICS SIMULATION</h4>
+      <p>For a six-joint UR5 model, I wrote puppet and referencePOS to integrate forward dynamics and generate seven joint-motion CSVs for CoppeliaSim. I compared energy drift at time steps of 0.001 and 0.03125 seconds, tested positive and negative joint damping, applied a virtual end-effector spring with stiffness 15, and tracked a moving reference position.</p>
+      <div class="vids">
+        <figure><video src="assets/me449-sim1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Gravity and time step</figcaption></figure>
+        <figure><video src="assets/me449-sim2.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Damping</figcaption></figure>
+        <figure><video src="assets/me449-sim3.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Virtual spring</figcaption></figure>
+        <figure><video src="assets/me449-sim4.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Reference position</figcaption></figure>
+      </div>
+      <div class="tags"><span class="h">Screw theory</span><span class="h">Inverse kinematics</span><span class="h">Rigid body dynamics</span><span>Configuration space</span><span>Velocity kinematics</span><span>Statics</span><span>PID error dynamics</span><span>Python</span><span>NumPy</span><span>CoppeliaSim</span></div>
+      <p class="bridge">The rigid-body frame models in <a href="#me314">ME314</a> and screw-theoretic robot kinematics here in ME449 offer complementary ways to describe motion.</p>
+    </article>
+
+    <article class="card big">
+      <div class="top mono"><span>Theory of Machines - Design of Elements, ME315 · Northwestern</span><span class="badge">Fall 2026</span></div>
+      <h3>MACHINE DESIGN AND CAD</h3>
+      <p>Alongside robotics, I am well practiced in the fundamentals of machine design, which complement robotics applications. For ME315 my team designed a 60 kW, 5:1 gear reducer. I modeled the full assembly in Siemens NX and drew every part and assembly, including the three shaft assemblies below.</p>
+      <div class="quad">
+        <figure><img class="zm thumb" src="assets/nx-gear-train.jpg" alt="Gear train assembly in Siemens NX" loading="lazy"><figcaption>Gear train in Siemens NX</figcaption></figure>
+        <figure><img class="zm" src="assets/shaft1-assembly.jpg" alt="Shaft 1 assembly drawing" loading="lazy"><figcaption>Shaft 1 assembly</figcaption></figure>
+        <figure><img class="zm" src="assets/shaft2-assembly.jpg" alt="Shaft 2 assembly drawing" loading="lazy"><figcaption>Shaft 2 assembly</figcaption></figure>
+        <figure><img class="zm" src="assets/shaft3-assembly.jpg" alt="Shaft 3 assembly drawing" loading="lazy"><figcaption>Shaft 3 assembly</figcaption></figure>
+      </div>
+      <h4>PRINCIPLES PRACTICED</h4>
+      <div class="prin">
+        <div><b>DESIGN THEORY</b><span>Fatigue, Goodman line, distortion energy, stress concentration</span></div>
+        <div><b>SHAFTS</b><span>Stepped shaft design, keyways, fillets, infinite life</span></div>
+        <div><b>GEARS AND TRAINS</b><span>Involute geometry, contact ratio, helical gears, compound and planetary trains, AGMA stress</span></div>
+        <div><b>BEARINGS</b><span>L10 life, ball and tapered roller selection, bearing mounting</span></div>
+        <div><b>LUBRICATION</b><span>Reynolds equation, hydrodynamic and hydrostatic films</span></div>
+        <div><b>BOLTED JOINTS</b><span>Preload, joint stiffness, load and separation factors, bolt fatigue</span></div>
+        <div><b>COUPLINGS, CLUTCHES, BRAKES</b><span>Transmitting and controlling torque</span></div>
+        <div><b>CAD AND DRAWINGS</b><span>Siemens NX assemblies, fits and tolerances</span></div>
+      </div>
+    </article>
+
+        <article id="me240" class="card big">
+      <div class="top mono"><span>ME240 · Mechanical Design and Manufacturing</span><span class="badge">Spring 2025</span></div>
+      <h3>BICYCLE CALIPER BRAKES: DESIGN, FEA AND TESTING</h3>
+      <p>Our six-person team designed and built a matched pair of bicycle caliper brakes. We mapped the wheel and mounting constraints, modeled the calipers in 3D, used topology optimization and finite element analysis to refine the load paths, then printed and tested the parts on a bicycle.</p>
+      <h4>FINITE ELEMENT ANALYSIS</h4>
+      <p>Final FEA showed maximum deflections of 1.062 mm on the left caliper and 1.194 mm on the right. Both designs remained below the 50 MPa Nylon 12 stress limit.</p>
+      <div class="fea-gallery">
+        <figure><img class="zm" src="assets/me240-left-displacement.png" alt="Final finite element displacement analysis of the left bicycle caliper, maximum displacement 1.062 millimeters" loading="lazy"><figcaption>Left caliper displacement · 1.062 mm maximum</figcaption></figure>
+        <figure><img class="zm" src="assets/me240-right-displacement.png" alt="Final finite element displacement analysis of the right bicycle caliper, maximum displacement 1.194 millimeters" loading="lazy"><figcaption>Right caliper displacement · 1.194 mm maximum</figcaption></figure>
+        <figure><img class="zm" src="assets/me240-right-von-mises.png" alt="Von Mises stress analysis of the right bicycle caliper, maximum stress 20.18 megapascals" loading="lazy"><figcaption>Right caliper Von Mises stress · 20.18 MPa</figcaption></figure>
+      </div>
+      <figure class="fea-motion"><img src="assets/me240-fea-displacement.gif" alt="Animated finite element displacement analysis of the bicycle caliper under load" loading="lazy"><figcaption>Finite element displacement through the load sequence</figcaption></figure>
+      <h4>PRINTED PROTOTYPE ON THE BICYCLE</h4>
+      <p>The final pair stopped the bike in 9.0 m and ranked fourth in class for braking performance in the report test round.</p>
+      <div class="bike-gallery two">
+        <figure><img class="zm" src="assets/me240-caliper-bike-detail.jpg" alt="Close view of the team-designed caliper brake installed at the bicycle wheel" loading="lazy"></figure>
+        <figure><img class="zm" src="assets/me240-caliper-bike-installation.jpg" alt="Second view of the team-designed caliper brake installed on the bicycle" loading="lazy"></figure>
+      </div><figcaption class="center-caption">3D printed caliper prototypes installed on the bicycle</figcaption>
+      <div class="cta" style="margin-top:18px"><a class="btn p" href="assets/me240-caliper-final-report.pdf" target="_blank" rel="noopener">Read the final design report (PDF) ↗</a></div>
+      <div class="prin">
+        <div><b>DESIGN PROCESS</b><span>Needs, performance metrics, spatial constraints, CAD, and prototype testing.</span></div>
+        <div><b>STRUCTURAL ANALYSIS</b><span>Von Mises stress, nodal displacement, stiffness, and topology optimization.</span></div>
+        <div><b>MANUFACTURING</b><span>Nylon 12 3D printing, fit, tolerances, and brake-pad alignment.</span></div>
+      </div>
+      <div class="tags"><span class="h">Finite element analysis</span><span class="h">Topology optimization</span><span>CAD</span><span>Materials</span><span>Design for manufacturing</span><span>Prototype testing</span></div>
+    </article>
+<article class="card big">
+      <div class="top mono"><span>ME399 · Northwestern</span><span class="badge">In progress</span></div>
+      <h3>HAPTIC GLOVE: FEEL WHAT THE ROBOT FEELS</h3>
+      <p>What if you could feel exactly what a robotic hand feels? The project pairs force sensing on a robot hand with haptic feedback to the operator, so contact becomes something you feel rather than something you watch on a screen.</p>
+      <p>The central constraint is cost. The approach under development is inexpensive force sensing: a motor current sensor fused with a supplemental sensor through a Kalman filter, instead of expensive load cells.</p>
+      <div class="tags"><span class="h">Haptics</span><span class="h">Kalman filter</span><span>Sensor fusion</span><span>Force sensing</span><span>Teleoperation</span></div>
+    </article>
+
+    <article class="card big">
+      <div class="top mono"><span>Sub-Zero Group</span><span class="badge">Summer 2026</span></div>
+      <h3>AUTOMATED TEST HALLWAY FOR A TEN YEAR GUARANTEE</h3>
+      <p>At the Wolf Innovation Center, I helped build automation for long-term product testing. I configured IP addresses for more than 100 motors, then mounted the motors on fixtures for autonomous tests. I wired enclosures and industrial control boxes to supply controlled power for Wolf long-term testing, and wired power systems for solenoids. I also assembled 80/20 booths for plumbing component tests across different Wolf products.</p>
+      <div class="photos"><img src="assets/subzero-1.jpg" alt="William at work in the Wolf Innovation Center" loading="lazy" ><img src="assets/subzero-2.jpg" alt="" loading="lazy"><img src="assets/subzero-3.jpg" alt="" loading="lazy"><img src="assets/subzero-4.jpg" alt="" loading="lazy"><img src="assets/subzero-5.jpg" alt="" loading="lazy"></div>
+      <div class="tags"><span class="h">Industrial automation</span><span>Control cabinets</span><span>Motors</span><span>80/20</span><span>Networking</span></div>
+    </article>
+
+    <article id="me314" class="card big">
+      <div class="top mono"><span>Theory of Machines - Dynamics, ME314 · Northwestern</span><span class="badge">Spring 2026</span></div>
+      <h3>MULTIBODY DYNAMICS ANALYSIS &amp; SIMULATION</h3>
+      <p>ME314 covers the mechanics of rigid bodies that move and collide. Instead of drawing the forces on every part, Lagrangian mechanics uses the system's total potential energy and kinetic energy, and produces the equations of motion from them. I derived these equations symbolically in SymPy, integrated them numerically with a fourth order Runge Kutta method, and animated each result in Plotly.</p>
+      <p>Every system below was built this way, from the single pendulum up to a box and a jack that collide.</p>
+
+      <h4>PENDULUMS AND LINKAGES</h4>
+      <p>Each clip tracks the trajectory of every mass and draws it as a trace behind the motion.</p>
+      <div class="vids">
+        <figure><video src="assets/dyn-pendulum.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Single pendulum</figcaption></figure>
+        <figure><video src="assets/dyn-double-pendulum.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Double pendulum</figcaption></figure>
+        <figure><video src="assets/dyn-triple-pendulum.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Triple pendulum</figcaption></figure>
+        <figure><video src="assets/dyn-cart-pendulum.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Pendulum on a cart</figcaption></figure>
+      </div>
+      <p style="margin-top:18px">Each body carries its own coordinate frame, written as a transform from the world frame. Velocities and energies are computed from those transforms. The double pendulum clip below draws every frame so the geometry is visible. This use of frames, and of passing velocities and forces from one frame to another, is very similar to how ME449 (Modern Robotics) uses screw theory. </p>
+      <div class="vids" style="grid-template-columns:repeat(2,1fr)">
+        <figure><video src="assets/dyn-frames.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Double pendulum with frames drawn</figcaption></figure>
+        <figure><video src="assets/dyn-biped.mp4#t=4" controls muted loop playsinline preload="metadata"></video><figcaption>Biped falling into the splits</figcaption></figure>
+      </div>
+      <p style="margin-top:18px">The biped is two rigid legs on a ground plane. When a leg meets the ground, its velocity changes instantly, so the simulation has to handle impacts as well as smooth motion.</p>
+
+      <h4>FINAL PROJECT: A JACK SHAKEN IN A BOX</h4>
+      <p>A jack is a small toy with four arms. Here it sits inside a square box that is shaken by external forces, the way a die is shaken in a cup. The two bodies have six degrees of freedom in total, both can rotate, and the jack collides with the walls. You can run it with or without gravity and with light, medium or heavy shaking. Both clips below use medium shaking.</p>
+      <div class="cta" style="margin-top:16px"><a class="btn p" href="assets/ME314_Final_Project_Report.pdf" download>Download the full report (PDF)</a></div>
+      <figure style="width:min(100%,520px);margin:18px auto 0;text-align:center"><img class="zm" src="assets/dyn-frames-definitions.jpg" alt="Hand drawn diagram of the world, box and jack frames, the box and jack dimensions, and the rigid body transformations used" loading="lazy"><figcaption>Frames and definitions used for the system. Click to enlarge.</figcaption></figure>
+      <div class="vids" style="grid-template-columns:repeat(2,1fr)">
+        <figure><video src="assets/dyn-jack-1.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Jack in a box, with gravity, medium shaking</figcaption></figure>
+        <figure><video src="assets/dyn-jack-2.mp4#t=0.5" controls muted loop playsinline preload="metadata"></video><figcaption>Jack in a box, without gravity, medium shaking</figcaption></figure>
+      </div>
+      <div class="spec"><span>Box side <b>10 m</b>, mass <b>10 kg</b> per wall</span><span>Jack arm length <b>3 m</b>, mass <b>1 kg</b> per tip</span><span>Time step <b>0.01 s</b> over <b>10 s</b> (<b>1000</b> steps)</span><span>Gravity <b>9.81 m/s²</b> or <b>0</b></span></div>
+      <div class="prin">
+        <div><b>FRAMES</b><span>The jack's position relative to the box comes from the inverse of one transform multiplied by the other.</span></div>
+        <div><b>ENERGY</b><span>Kinetic energy from each body's mass and rotational inertia. Gravity is the only potential energy.</span></div>
+        <div><b>SHAKING</b><span>Force acts on the box only: a spring, damping, and a sinusoidal push in x, y and rotation.</span></div>
+        <div><b>IMPACTS</b><span>Sixteen contact conditions, four jack tips against four walls. At contact, velocities jump and positions stay fixed.</span></div>
+      </div>
+      <p style="margin-top:18px">The collision tolerance was tuned so the jack does not pass through a wall between time steps.</p>
+      <div class="tags"><span class="h">Lagrangian mechanics</span><span class="h">SE(3)</span><span class="h">Impact dynamics</span><span>SymPy</span><span>RK4</span><span>NumPy</span><span>Plotly</span></div>
+      <p class="bridge">The rigid-body motion modeled here connects to the frame-based dynamics of open chains developed in <a href="#me449">ME449</a>.</p>
+    </article>
+
+        <article id="me333" class="card big">
+      <div class="top mono"><span>ME333 · Mechatronics</span><span class="badge">Winter 2026</span></div>
+      <h3>EMBEDDED MOTOR CONTROL AND MECHATRONIC CIRCUITS</h3>
+      <p>Course work joined circuit design and debugging with microcontrollers, sensors, actuators, and electromechanical system integration. The projects below exhibit those principles, with the motor trajectory controller as the standout.</p>
+      <p>I built a Pico based motor-control system that joins electronics, sensing, embedded code, and feedback. A quadrature encoder measures shaft angle, an INA219 senses motor current, and a DRV8833 H-bridge drives the motor with 20 kHz PWM.</p>
+      <h4>CASCADED CURRENT AND POSITION CONTROL</h4>
+      <p>The inner PI current loop runs at 1 kHz; the outer PID position loop runs at 200 Hz and commands current. The firmware filters current readings, clamps the integrators to limit windup, and logs the desired and measured response. A Python client sends step and cubic reference trajectories over USB and plots the returned data.</p>
+      <div class="two">
+        <figure><img src="assets/me333-motor-circuit.png" alt="Hand drawn wiring diagram connecting the Pico, INA219 current sensor, H-bridge, encoder, and motor" loading="lazy"><figcaption>Pico, current sensor, H-bridge, encoder, and motor wiring</figcaption></figure>
+        <figure><img src="assets/me333-current-loop-test.png" alt="Measured motor current following a positive and negative square-wave current reference" loading="lazy"><figcaption>PI current-loop test against a square-wave reference</figcaption></figure>
+        <figure><img src="assets/me333-position-step-response.png" alt="Measured motor position tracking a step command during PID tuning" loading="lazy"><figcaption>Position-loop tuning on a step trajectory</figcaption></figure>
+        <figure><img src="assets/me333-cubic-trajectory-response.png" alt="Measured motor angle tracking a smooth cubic reference trajectory" loading="lazy"><figcaption>Motor position tracking a smooth cubic trajectory</figcaption></figure>
+<figure><img src="assets/me333-step-trajectory-response.png" alt="Motor position tracking a commanded step trajectory under PID control" loading="lazy"><figcaption>Additional step trajectory response</figcaption></figure>
+      </div>
+      <div class="vids" style="grid-template-columns:repeat(2,1fr);margin-top:18px">
+        <figure><video controls muted playsinline preload="none"><source src="assets/me333-motor-control-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Motor-control project in operation · </figcaption></figure>
+        <figure><video controls muted playsinline preload="none"><source src="assets/me333-rangefinder-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Pico rangefinder circuit demonstration</figcaption></figure>
+        <figure><img src="assets/me333-pico-seven-segment-flipped.jpg" alt="Raspberry Pi Pico wired to a seven-segment display and ultrasonic rangefinder on a breadboard" loading="lazy"><figcaption>Seven-segment display and sensor circuit</figcaption></figure>
+        <figure><video controls muted playsinline preload="none"><source src="assets/me333-seven-segment-demo.mp4" type="video/mp4">Your browser cannot play this video.</video><figcaption>Pico seven-segment display counter</figcaption></figure>
+      </div>
+      <p class="bridge">The trajectory generation and error-dynamics work in <a href="#me449">ME449</a> carried into this motor trajectory-control project.</p>
+      
+      <div class="tags"><span class="h">Embedded control</span><span class="h">PID</span><span>Raspberry Pi Pico</span><span>C</span><span>Python</span><span>Quadrature encoder</span><span>Current sensing</span><span>PWM</span><span>Trajectory tracking</span></div>
+    </article>
+<article id="reef" class="card big">
+      <div class="top mono"><span>Artificial Life · Personal project</span><span class="badge">Winter 2026</span></div>
+      <h3>EMERGENT REEF</h3>
+      <p>Emergent Reef is a 3D underwater ecosystem that I built in Godot. It has three kinds of life: fish, predators and coral. Each individual is controlled by its own small neural network. A neural network here is a set of adjustable numbers that turns what a creature senses into what it does.</p>
+      <p>The work combines L systems, boids, neural networks, a genetic algorithm, development and evolution. It takes inspiration from the artificial creatures of Karl Sims.</p>
+      <figure style="margin:16px 0 24px"><video controls playsinline preload="metadata" poster="assets/emergent-reef-poster.jpg" style="width:100%;aspect-ratio:16/9;background:#000"><source src="assets/emergent-reef.mp4" type="video/mp4"></video><figcaption>The running simulation</figcaption></figure>
+
+      <h4>WHAT EACH CREATURE SENSES AND DOES</h4>
+      <div class="prin"><div><b>Fish</b><span>7 inputs: nearby predators, nearby fish and the closest coral. Outputs set how strongly to flee, school or seek shelter.</span></div><div><b>Predators</b><span>10 inputs: prey, school size, hunger, fullness, speed, stamina and nearby coral. Outputs set direction, speed and when to charge.</span></div><div><b>Coral</b><span>4 inputs: sheltering fish, size, time since a visit and nearby predators. Outputs set growth and the chance of offspring.</span></div></div>
+
+      <h4>HOW THEY DEPEND ON EACH OTHER</h4>
+      <p>Predators must eat fish to stay alive. Large schools and coral discourage them. Fish can survive by schooling or by hiding in coral. Sheltering fish help the coral grow and reproduce.</p>
+
+      <h4>EVOLUTION</h4>
+      <p>A genetic algorithm runs every 60 seconds. Each species is ranked by fitness, which is a score for how well an individual has done. The top half keeps its networks unchanged. Each network in the bottom half is rebuilt from two random survivors in the top half. Each inherited number then has a 12% chance of a small random change.</p>
+      <p>Creatures also reproduce during their lives. Fish do so after sheltering or schooling together. Predators become eligible after two kills. Mature coral releases larvae that drift to a new spot. Offspring inherit a network with small random changes.</p>
+
+      <h4>DEVELOPMENT</h4>
+      <p>Young fish and predators start with a low maturity value. This weakens the effect of their neural network. A newborn fish feels only about 35% of its network's decision, and a newborn predator about 30%. This rises to 100% as they grow. Young predators also stay near their parents.</p>
+
+      <h4>WHAT I OBSERVED</h4>
+      <p>The video and these observations come from an earlier version. In that version, the 60 second selection step was not active, so change came through reproduction. The downloadable code includes the fix.</p>
+      <div class="prin"><div><b>Schooling</b><span>Some fish formed large groups, much like sardines.</span></div><div><b>Sheltering</b><span>Some smaller fish stayed beside one coral, much like clownfish.</span></div><div><b>Hunting</b><span>Predators often hunted side by side, although cooperation earned no direct reward. Some waited near coral for fish to leave.</span></div><div><b>Reef growth</b><span>Over long runs, the coral spread into colorful reefs.</span></div></div>
+
+      <h4>FINAL REPORT</h4>
+      <div class="show" tabindex="0" role="region" aria-label="Final report slideshow. Use the left and right arrow keys.">
+        <div class="frame"><img src="assets/reef-slides/s-01.jpg" alt="Report slide 1: Overview" loading="lazy"><img src="assets/reef-slides/s-02.jpg" alt="Report slide 2: The underwater environment" loading="lazy" hidden><img src="assets/reef-slides/s-03.jpg" alt="Report slide 3: Fish, predators and corals" loading="lazy" hidden><img src="assets/reef-slides/s-04.jpg" alt="Report slide 4: Inspiration for the fish" loading="lazy" hidden><img src="assets/reef-slides/s-05.jpg" alt="Report slide 5: Fish network" loading="lazy" hidden><img src="assets/reef-slides/s-06.jpg" alt="Report slide 6: Inspiration for the corals" loading="lazy" hidden><img src="assets/reef-slides/s-07.jpg" alt="Report slide 7: Coral network" loading="lazy" hidden><img src="assets/reef-slides/s-08.jpg" alt="Report slide 8: Inspiration for the predators" loading="lazy" hidden><img src="assets/reef-slides/s-09.jpg" alt="Report slide 9: Predator network" loading="lazy" hidden><img src="assets/reef-slides/s-10.jpg" alt="Report slide 10: How the three species interact" loading="lazy" hidden><img src="assets/reef-slides/s-11.jpg" alt="Report slide 11: Genetic algorithm" loading="lazy" hidden><img src="assets/reef-slides/s-12.jpg" alt="Report slide 12: Reproduction" loading="lazy" hidden><img src="assets/reef-slides/s-13.jpg" alt="Report slide 13: Development" loading="lazy" hidden><img src="assets/reef-slides/s-14.jpg" alt="Report slide 14: Fish compared with predators" loading="lazy" hidden><img src="assets/reef-slides/s-15.jpg" alt="Report slide 15: Observed behaviors" loading="lazy" hidden><img src="assets/reef-slides/s-16.jpg" alt="Report slide 16: Visuals" loading="lazy" hidden><img src="assets/reef-slides/s-17.jpg" alt="Report slide 17: Evolution and development compared" loading="lazy" hidden><img src="assets/reef-slides/s-18.jpg" alt="Report slide 18: Possible improvements" loading="lazy" hidden></div>
+        <div class="ctl"><button type="button" class="btn" data-step="-1">Previous</button><span class="mono" aria-live="polite">1 of 18</span><button type="button" class="btn" data-step="1">Next</button></div>
+      </div>
+      <p style="margin-top:12px"><a href="assets/emergent-reef-report.pdf" target="_blank" rel="noopener" style="color:var(--blue)">Open the full report (PDF)</a><br><a href="assets/emergent-reef-code.zip" download style="color:var(--blue)">Download the Godot source code (ZIP)</a></p>
+      <div class="tags"><span class="h">Neuroevolution</span><span class="h">Swarm behavior</span><span>Genetic algorithm</span><span>L systems</span><span>Boids</span><span>Godot</span><span>GDScript</span></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about"><div class="wrap">
+  <h2>ABOUT</h2>
+  <div class="about">
+    <div>
+      <p>I’m a mechanical engineering student at Northwestern pursuing my BS & MS, focused on <strong>robotics and control</strong>. Outside of my engineering study, I used up my degree flexibility studying German to prepare for my exchange at the Technical University of Munich.</p>
+      <p>I carry and am shaped by two heritages, <strong>German and Ojibwe</strong>. One influenced me with a stoic patience and a willingness to endure without complaint. The other shaped me with an unrelenting drive for precision and quality.</p>
+      <p>I weight lift incessantly and naturally; these are principles that extend to my engineering. I am a sober individual that holds the natural and authentic in high esteem. I favor consistency over intensity, with no shortcuts, and no borrowed results. I’m from Fitchburg, Wisconsin, and I’m happiest when the fruits of my labor come to fruition.</p>
+    </div>
+    <div>
+      <div class="row"><span class="mono">Focus</span><i>Robotics and Control</i></div>
+      <div class="row"><span class="mono">School</span><i>Northwestern · TU Munich</i></div>
+      <div class="row"><span class="mono">Languages</span><i>English · German</i></div>
+      <div class="row"><span class="mono">Hobbies</span><i>Weight-Lifting · Gymnastics · Archery · Drumming · Soccer · Reading · Tennis · Skiing</i></div>
+      <div class="row"><span class="mono">Reading</span><i>Conscious ~Annaka Harris</i></div>
+      <div class="row"><span class="mono">My Club</span><i>FC Bayern München</i></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== PERSONAL PURSUITS (pictures only) ===== -->
+<section id="pursuits"><div class="wrap">
+  <h2>PERSONAL PURSUITS</h2>
+  <div class="pur"><img src="assets/pursuit-01.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-02.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-03.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-04.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-05.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-06.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-07.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-08.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-10.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-13.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-14.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-15.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-16.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-17.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-18.jpg" alt="" loading="lazy">
+  <img src="assets/pursuit-19.jpg" alt="Cover of the book Conscious by Annaka Harris" loading="lazy"></div>
+</div></section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact"><div class="wrap contact">
+  <img src="assets/northwestern.jpg" alt="William Harkin wearing a Northwestern jersey">
+  <div>
+    <h2>CONTACT</h2>
+    <p style="max-width:520px;color:var(--ash2);font-style:italic">Email is the best way to reach me. I’m open to robotics research and engineering opportunities.</p>
+    <div class="addr">willharkin2028@u.northwestern.edu</div>
+    <div class="cta"><a class="btn p" id="mail" href="mailto:willharkin2028@u.northwestern.edu">Email me</a><span class="mono" id="cp" style="color:var(--ash)"></span></div>
+  </div>
+</div></section>
+<footer class="mono">© William J. A. Harkin · Evanston, IL and Munich</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(function(){var vs=document.querySelectorAll('video.loop');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15});vs.forEach(function(v){io.observe(v)})})();
+(function(){
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.addEventListener('click',function(e){var z=e.target.closest&&e.target.closest('.zm');if(z){li.src=z.src;lb.classList.add('on')}else if(lb.classList.contains('on')){lb.classList.remove('on')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+})();
+(function(){
+  var E='willharkin2028@u.northwestern.edu',m=document.getElementById('mail'),cp=document.getElementById('cp');
+  m.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(E).then(function(){cp.textContent='Address copied';setTimeout(function(){cp.textContent=''},2600)},function(){})}catch(e){}
+  });
+  var svg=document.getElementById('arm'),bx=200,by=285,L1=115,L2=95,
+  l1=document.getElementById('l1'),l2=document.getElementById('l2'),j1=document.getElementById('j1'),ee=document.getElementById('ee'),rd=document.getElementById('rd'),
+  tx=200,ty=120,cx=200,cy=120,mx=null,my=null,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  svg.addEventListener('pointermove',function(e){var r=svg.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*400;my=(e.clientY-r.top)/r.height*320});
+  svg.addEventListener('pointerleave',function(){mx=null});
+  function draw(){
+    var dx=cx-bx,dy=by-cy,d=Math.min(Math.max(Math.hypot(dx,dy),30),L1+L2-.5);
+    var a2=Math.acos((d*d-L1*L1-L2*L2)/(2*L1*L2)),
+        a1=Math.atan2(dy,dx)+Math.atan2(L2*Math.sin(a2),L1+L2*Math.cos(a2));
+    var ex=bx+L1*Math.cos(a1),ey=by-L1*Math.sin(a1),fx=ex+L2*Math.cos(a1-a2),fy=ey-L2*Math.sin(a1-a2);
+    l1.setAttribute('x1',bx);l1.setAttribute('y1',by);l1.setAttribute('x2',ex);l1.setAttribute('y2',ey);
+    l2.setAttribute('x1',ex);l2.setAttribute('y1',ey);l2.setAttribute('x2',fx);l2.setAttribute('y2',fy);
+    j1.setAttribute('cx',ex);j1.setAttribute('cy',ey);
+    ee.setAttribute('transform','translate('+fx+' '+fy+') rotate('+((-(a1-a2)*180/Math.PI)+90)+')');
+    rd.textContent='θ1 '+(a1*180/Math.PI).toFixed(0)+'°  θ2 '+(-a2*180/Math.PI).toFixed(0)+'°';
+  }
+  function tick(t){
+    if(mx!==null){tx=mx;ty=my}else{tx=200+85*Math.sin(t/1400);ty=130+45*Math.sin(t/900+1)}
+    cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;draw();
+    if(!still)requestAnimationFrame(tick);
+  }
+  draw();if(!still)requestAnimationFrame(tick);
+})();
+</script>
+<script>
+document.querySelectorAll('.show').forEach(function(box){var im=box.querySelectorAll('.frame img'),n=0,label=box.querySelector('.ctl span');
+function go(d){im[n].hidden=true;n=(n+d+im.length)%im.length;im[n].hidden=false;im[n].loading='eager';label.textContent=(n+1)+' of '+im.length}
+box.querySelectorAll('button').forEach(function(b){b.onclick=function(){go(+b.dataset.step)}});
+box.querySelector('.frame').onclick=function(){go(1)};
+box.onkeydown=function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}});
+</script>
+</body>
+</html>
